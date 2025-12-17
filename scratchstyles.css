@@ -1,0 +1,139 @@
+body{
+    background-color: #DEE1E0;
+}
+
+h1{
+font-size: 65px;
+text-align: center;
+color: white;
+font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+font-weight: 800;
+}
+
+h2{
+    text-align: center;
+    color:#DEE1E0;
+    font-family:Georgia, 'Times New Roman', Times, serif
+}
+
+.listtitle{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-decoration: underline;
+    text-align: center;
+    color: white;
+}
+.list{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: white;
+    font-size: 20px;
+    
+}
+
+.title{
+    background-color: #70AC62;
+    width: fit-content;
+    height: auto;
+    margin: 0 auto;
+    text-align: center;
+    border: 7px solid white;
+    padding: 5px 20px;
+    margin-top: 20px;
+}
+
+.explanation{
+    background-color:#F65E87;
+    border: 7px white solid;
+    height: fit-content;
+    padding: 20px 60px;
+    max-width: 85%;
+    display: block;
+    text-align: center;
+    margin: 20px auto;
+}
+
+.columnscontainer{
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.column1{
+    background-color: #EFCB59;
+    border: 7px solid white;
+    width: 25%;
+    padding: 20px;
+    box-sizing: border-box;
+    flex: 1;
+}
+
+.column2{
+   background-color: #50AAB3;
+    border: 7px solid white;
+    width: 25%; 
+    padding: 20px;
+    box-sizing: border-box;
+    flex: 1;
+}
+
+.column3{
+    background-color:#70AC62;
+    border: 7px solid white;
+    width: 25%; 
+    padding: 20px;
+    box-sizing: border-box;
+    flex: 1;
+}
+
+.imagecontainer{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    padding: 20px;
+}
+
+.imagewrapper{
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+}
+
+.imagevietnam, .imagevienna{
+    width: 100%;
+    border: 7px solid white;
+    object-fit: cover;
+}
+
+.imagetitle{
+    font-family: 'Brush Script MT' cursive;
+    font-weight: bold;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.videocontainer{
+    display: flex;
+    justify-content:center;
+    padding: 20px;  
+}
+
+.videocontainer iframe{
+    border: 7px solid white;
+}
+
+.tableau {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 950px;  /* Controls container width */
+}
+
+.footer{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: #DEE1E0;
+    text-align: center;
+}
+
+#top{}

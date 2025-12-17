@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jungle Duo – Level 1</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(to bottom, #2d5016, #1a3d0f);
+        font-family: 'Arial Black', Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    #startScreen {
+        background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+        border: 8px solid #4a2511;
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 700px;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.7);
+        color: white;
+        text-align: center;
+    }
+
+    #startScreen h1 {
+        font-size: 48px;
+        color: #FFD700;
+        text-shadow: 4px 4px 8px rgba(0,0,0,0.8);
+        margin-bottom: 10px;
+    }
+
+    #startScreen h2 {
+        font-size: 24px;
+        color: #FFA500;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .instructions {
+        background: rgba(0,0,0,0.3);
+        padding: 25px;
+        border-radius: 15px;
+        margin: 20px 0;
+        text-align: left;
+    }
+
+    .instructions h3 {
+        color: #FFD700;
+        font-size: 22px;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .instructions ul {
+        list-style: none;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .instructions li {
+        margin: 10px 0;
+        padding-left: 30px;
+        position: relative;
+    }
+
+    .instructions li:before {
+        content: "🌿";
+        position: absolute;
+        left: 0;
+    }
+
+    .warning {
+        background: rgba(255, 0, 0, 0.2);
+        border: 3px solid #ff4444;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 20px 0;
+        font-size: 18px;
+        color: #ffcccc;
+    }
+
+    .player-names {
+        background: rgba(0,0,0,0.3);
+        padding: 25px;
+        border-radius: 15px;
+        margin: 25px 0;
+    }
+
+    .player-names h3 {
+        color: #FFD700;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .name-input-group {
+        margin: 15px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .name-input-group label {
+        font-size: 18px;
+        min-width: 100px;
+        text-align: right;
+    }
+
+    .name-input-group input {
+        padding: 10px 15px;
+        border: 3px solid #4a2511;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        width: 200px;
+        background: white;
+        color: #4a2511;
+    }
+
+    .name-input-group input:focus {
+        outline: none;
+        border-color: #FFD700;
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    #startButton {
+        background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+        border: none;
+        color: white;
+        padding: 20px 50px;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        margin-top: 30px;
+        transition: all 0.3s;
+    }
+
+    #startButton:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    #gameContainer {
+        position: relative;
+        box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+        border-radius: 10px;
+        overflow: hidden;
+        display: none;
+    }
+
+    canvas {
+        display: block;
+        border: 5px solid #4a2511;
+        border-radius: 10px;
+    }
+
+    #hud {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        display: flex;
+        justify-content: space-between;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        font-size: 18px;
+        pointer-events: none;
+    }
+
+    #controls {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.7);
+        padding: 10px 20px;
+        border-radius: 10px;
+        color: white;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    #gameOver {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(139, 69, 19, 0.95);
+        padding: 40px;
+        border-radius: 20px;
+        border: 5px solid #8b4513;
+        text-align: center;
+        color: white;
+        display: none;
+        box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    }
+
+    #gameOver h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+        color: #ffd700;
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+    }
+
+    #gameOver button {
+        background: #4CAF50;
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        font-size: 18px;
+        margin-top: 20px;
+        cursor: pointer;
+        border-radius: 10px;
+        font-weight: bold;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+</style>
+</head>
+<body>
+
+<div id="startScreen">
+    <h1>🌴 JUNGLE DUO 🌴</h1>
+    <h2>A Two-Player Adventure</h2>
+    
+    <div class="instructions">
+        <h3>📜 How to Play</h3>
+        <ul>
+            <li><strong>Goal:</strong> Collect the magical coconut 🥥 and both players must reach the door together!</li>
+            <li><strong>Controls:</strong> Player 1 uses W/A/D keys, Player 2 uses Arrow Keys</li>
+            <li><strong>Jump:</strong> Use W or Up Arrow to jump between platforms</li>
+            <li><strong>Collect:</strong> Grab bananas 🍌 for bonus points</li>
+            <li><strong>Teamwork:</strong> You need BOTH players at the door to win!</li>
+        </ul>
+    </div>
+    
+    <div class="warning">
+        ⚠️ <strong>DANGER!</strong> ⚠️<br>
+        Beehives 🐝 are DEADLY! Touch them and you'll have to restart!<br>
+        Also, don't fall off the platforms!
+    </div>
+    
+    <div class="player-names">
+        <h3>🎮 Name Your Players</h3>
+        <div class="name-input-group">
+            <label>🦥 Player 1:</label>
+            <input type="text" id="slothName" placeholder="Enter name" maxlength="15">
+            <span>the Sloth</span>
+        </div>
+        <div class="name-input-group">
+            <label>🦧 Player 2:</label>
+            <input type="text" id="orangutanName" placeholder="Enter name" maxlength="15">
+            <span>the Orangutan</span>
+        </div>
+    </div>
+    
+    <button id="startButton" onclick="startGame()">🎮 START ADVENTURE 🎮</button>
+</div>
+
+<div id="gameContainer">
+    <canvas id="gameCanvas" width="900" height="600"></canvas>
+    
+    <div id="hud">
+        <div>⏱️ Time: <span id="timer">0:00</span></div>
+        <div>🍌 Bananas: <span id="bananas">0</span></div>
+        <div>🥥 Coconuts: <span id="coconuts">0</span>/1</div>
+    </div>
+
+    <div id="controls">
+        <div><span id="slothLabel">🦥 Sloth</span>: W/A/D | <span id="orangutanLabel">🦧 Orangutan</span>: Arrows</div>
+        <div style="margin-top:5px;font-size:11px;color:#FFD700;">Press ENTER to restart</div>
+    </div>
+
+    <div id="gameOver">
+        <h2 id="gameOverTitle">Level Complete!</h2>
+        <p id="gameOverStats"></p>
+        <button onclick="restart()">Play Again</button>
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let slothPlayerName = "Sloth";
+let orangutanPlayerName = "Orangutan";
+let gameStartTime = Date.now();
+let bananaCount = 0;
+let coconutCollected = false;
+let gameWon = false;
+let gamePaused = false;
+let gameStarted = false;
+
+const gravity = 0.6;
+const moveSpeed = 4;
+const jumpPower = -12;
+
+const platforms = [
+    { x: 0, y: 550, w: 900, h: 50 },
+    { x: 50, y: 450, w: 200, h: 20 },
+    { x: 300, y: 380, w: 150, h: 20 },
+    { x: 500, y: 450, w: 180, h: 20 },
+    { x: 720, y: 380, w: 150, h: 20 },
+    { x: 150, y: 280, w: 180, h: 20 },
+    { x: 400, y: 220, w: 200, h: 20 },
+    { x: 650, y: 150, w: 200, h: 20 }
+];
+
+const door = { x: 700, y: 70, w: 70, h: 80, open: false };
+
+const beehives = [
+    { x: 125, y: 410, w: 35, h: 35 },
+    { x: 610, y: 410, w: 35, h: 35 },
+    { x: 550, y: 180, w: 35, h: 35 }
+];
+
+const bananas = [
+    { x: 100, y: 410, w: 30, h: 30, collected: false },
+    { x: 350, y: 340, w: 30, h: 30, collected: false },
+    { x: 750, y: 340, w: 30, h: 30, collected: false },
+    { x: 200, y: 240, w: 30, h: 30, collected: false },
+    { x: 420, y: 180, w: 30, h: 30, collected: false }
+];
+
+const coconut = { x: 490, y: 170, w: 40, h: 40, collected: false };
+
+class Player {
+    constructor(x, y, color, emoji) {
+        this.x = x;
+        this.y = y;
+        this.w = 50;
+        this.h = 50;
+        this.vx = 0;
+        this.vy = 0;
+        this.onGround = false;
+        this.color = color;
+        this.name = "";
+        this.emoji = emoji;
+        this.facingRight = true;
+    }
+
+    draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.roundRect(this.x, this.y, this.w, this.h, 10);
+        ctx.fill();
+        
+        ctx.strokeStyle = "rgba(0,0,0,0.3)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        
+        ctx.font = "32px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(this.emoji, this.x + this.w/2, this.y + this.h/2);
+        
+        ctx.fillStyle = "white";
+        const eyeY = this.y + this.h/3;
+        const eyeOffsetX = this.facingRight ? 8 : -8;
+        ctx.beginPath();
+        ctx.arc(this.x + this.w/2 - 10 + eyeOffsetX, eyeY, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(this.x + this.w/2 + 10 + eyeOffsetX, eyeY, 3, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+const sloth = new Player(50, 500, "#8B6F47", "🦥");
+const orangutan = new Player(800, 500, "#CD853F", "🦧");
+
+function startGame() {
+    const s = document.getElementById("slothName").value.trim();
+    const o = document.getElementById("orangutanName").value.trim();
+    
+    slothPlayerName = s || "Player 1";
+    orangutanPlayerName = o || "Player 2";
+    
+    sloth.name = slothPlayerName + " the Sloth";
+    orangutan.name = orangutanPlayerName + " the Orangutan";
+    
+    document.getElementById("slothLabel").textContent = "🦥 " + slothPlayerName;
+    document.getElementById("orangutanLabel").textContent = "🦧 " + orangutanPlayerName;
+    
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("gameContainer").style.display = "block";
+    
+    gameStarted = true;
+    gameStartTime = Date.now();
+    loop();
+}
+
+const keys = {};
+
+document.addEventListener("keydown", e => {
+    if (!gameStarted) return;
+    keys[e.key] = true;
+    if (e.key === "Enter" && gamePaused) restart();
+    e.preventDefault();
+});
+document.addEventListener("keyup", e => keys[e.key] = false);
+
+function rectCollision(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+function applyPhysics(player) {
+    player.vx = 0;
+    
+    if (player === sloth) {
+        if (keys["a"] || keys["A"]) { player.vx = -moveSpeed; player.facingRight = false; }
+        if (keys["d"] || keys["D"]) { player.vx = moveSpeed; player.facingRight = true; }
+        if ((keys["w"] || keys["W"]) && player.onGround) player.vy = jumpPower;
+    }
+
+    if (player === orangutan) {
+        if (keys["ArrowLeft"]) { player.vx = -moveSpeed; player.facingRight = false; }
+        if (keys["ArrowRight"]) { player.vx = moveSpeed; player.facingRight = true; }
+        if (keys["ArrowUp"] && player.onGround) player.vy = jumpPower;
+    }
+
+    player.x += player.vx;
+    player.vy += gravity;
+    player.y += player.vy;
+    player.onGround = false;
+
+    if (player.x < 0) player.x = 0;
+    if (player.x + player.w > canvas.width) player.x = canvas.width - player.w;
+
+    platforms.forEach(p => {
+        if (rectCollision(player, p)) {
+            const oL = (player.x + player.w) - p.x;
+            const oR = (p.x + p.w) - player.x;
+            const oT = (player.y + player.h) - p.y;
+            const oB = (p.y + p.h) - player.y;
+            const minO = Math.min(oL, oR, oT, oB);
+            
+            if (minO === oT && player.vy >= 0) {
+                player.y = p.y - player.h;
+                player.vy = 0;
+                player.onGround = true;
+            } else if (minO === oB && player.vy < 0) {
+                player.y = p.y + p.h;
+                player.vy = 0;
+            } else if (minO === oL) {
+                player.x = p.x - player.w;
+                player.vx = 0;
+            } else if (minO === oR) {
+                player.x = p.x + p.w;
+                player.vx = 0;
+            }
+        }
+    });
+
+    if (player.y > 650) {
+        showGameOver(false, player.name + " fell to their doom!");
+        return;
+    }
+
+    beehives.forEach(h => {
+        if (rectCollision(player, h)) showGameOver(false, player.name + " got stung by bees!");
+    });
+
+    bananas.forEach(b => {
+        if (!b.collected && rectCollision(player, b)) {
+            b.collected = true;
+            bananaCount++;
+            document.getElementById("bananas").textContent = bananaCount;
+        }
+    });
+
+    if (!coconut.collected && rectCollision(player, coconut)) {
+        coconut.collected = true;
+        coconutCollected = true;
+        document.getElementById("coconuts").textContent = "1";
+    }
+}
+
+function checkWinCondition() {
+    if (gameWon || !coconutCollected) return;
+    if (rectCollision(sloth, door) && rectCollision(orangutan, door)) {
+        door.open = true;
+        gameWon = true;
+        const t = ((Date.now() - gameStartTime) / 1000).toFixed(1);
+        showGameOver(true, `Completed in ${t}s with ${bananaCount} bananas!`);
+    }
+}
+
+function drawBackground() {
+    const sg = ctx.createLinearGradient(0, 0, 0, 300);
+    sg.addColorStop(0, "#87ceeb");
+    sg.addColorStop(1, "#b8e6f0");
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, canvas.width, 300);
+
+    const jg = ctx.createLinearGradient(0, 300, 0, canvas.height);
+    jg.addColorStop(0, "#7fb069");
+    jg.addColorStop(1, "#5a8c4a");
+    ctx.fillStyle = jg;
+    ctx.fillRect(0, 300, canvas.width, canvas.height - 300);
+
+    ctx.fillStyle = "rgba(80, 120, 50, 0.3)";
+    for (let i = 0; i < 15; i++) {
+        ctx.beginPath();
+        ctx.arc((i * 123) % canvas.width, 200 + (i * 47) % 300, 30 + (i % 3) * 20, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function draw() {
+    drawBackground();
+
+    platforms.forEach(p => {
+        ctx.fillStyle = "#3a2410";
+        ctx.fillRect(p.x, p.y, p.w, p.h);
+        ctx.strokeStyle = "#2d1a0a";
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y + 5 + i * 6);
+            ctx.lineTo(p.x + p.w, p.y + 5 + i * 6);
+            ctx.stroke();
+        }
+        ctx.fillStyle = "rgba(139, 90, 43, 0.3)";
+        ctx.fillRect(p.x, p.y, p.w, 3);
+    });
+
+    beehives.forEach(h => {
+        ctx.fillStyle = "#DAA520";
+        ctx.beginPath();
+        ctx.ellipse(h.x + h.w/2, h.y + h.h/2, h.w/2, h.h/2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.strokeStyle = "#8B6914";
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.moveTo(h.x, h.y + 10 + i * 8);
+            ctx.lineTo(h.x + h.w, h.y + 10 + i * 8);
+            ctx.stroke();
+        }
+        
+        const t = Date.now() / 200;
+        for (let i = 0; i < 3; i++) {
+            const a = t + i * Math.PI * 2 / 3;
+            const bx = h.x + h.w/2 + Math.cos(a) * 25;
+            const by = h.y + h.h/2 + Math.sin(a) * 15;
+            ctx.fillStyle = "#FFD700";
+            ctx.beginPath();
+            ctx.arc(bx, by, 4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    });
+
+    bananas.forEach(b => {
+        if (!b.collected) {
+            const bo = Math.sin(Date.now() / 300) * 3;
+            ctx.fillStyle = "#FFE135";
+            ctx.beginPath();
+            ctx.arc(b.x + b.w/2, b.y + bo + b.h/2, b.w/2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = "24px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText("🍌", b.x + b.w/2, b.y + bo + b.h/2 + 8);
+        }
+    });
+
+    if (!coconut.collected) {
+        const bo = Math.sin(Date.now() / 400) * 5;
+        ctx.save();
+        ctx.shadowColor = "#FFD700";
+        ctx.shadowBlur = 20;
+        ctx.fillStyle = "#8B4513";
+        ctx.beginPath();
+        ctx.arc(coconut.x + coconut.w/2, coconut.y + bo + coconut.h/2, coconut.w/2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.font = "32px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("🥥", coconut.x + coconut.w/2, coconut.y + bo + coconut.h/2 + 10);
+        ctx.strokeStyle = "#FFD700";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(coconut.x + coconut.w/2, coconut.y + coconut.h/2 + bo, 25 + Math.sin(Date.now() / 200) * 3, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    ctx.fillStyle = "#654321";
+    ctx.fillRect(door.x, door.y, door.w, door.h);
+    ctx.fillStyle = "#8B4513";
+    ctx.fillRect(door.x + 10, door.y + 10, door.w - 20, door.h - 20);
+    ctx.fillStyle = "#FFD700";
+    ctx.beginPath();
+    ctx.arc(door.x + door.w - 15, door.y + door.h/2, 5, 0, Math.PI * 2);
+    ctx.fill();
+    
+    if (coconutCollected && !gameWon) {
+        ctx.fillStyle = "#FFD700";
+        ctx.font = "bold 16px Arial";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "black";
+        ctx.lineWidth = 3;
+        ctx.strokeText("Both players", door.x + door.w/2, door.y - 25);
+        ctx.fillText("Both players", door.x + door.w/2, door.y - 25);
+        ctx.strokeText("enter here!", door.x + door.w/2, door.y - 10);
+        ctx.fillText("enter here!", door.x + door.w/2, door.y - 10);
+    }
+
+    if (door.open) {
+        ctx.save();
+        ctx.shadowColor = "#FFD700";
+        ctx.shadowBlur = 20;
+        ctx.fillStyle = "#FFD700";
+        ctx.font = "bold 32px Arial";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "black";
+        ctx.lineWidth = 4;
+        ctx.strokeText("✨ LEVEL COMPLETE! ✨", canvas.width/2, 50);
+        ctx.fillText("✨ LEVEL COMPLETE! ✨", canvas.width/2, 50);
+        ctx.restore();
+    }
+
+    sloth.draw();
+    orangutan.draw();
+
+    ctx.fillStyle = "white";
+    ctx.strokeStyle = "black";
+    ctx.lineWidth = 3;
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "center";
+    ctx.strokeText(sloth.name, sloth.x + sloth.w/2, sloth.y - 5);
+    ctx.fillText(sloth.name, sloth.x + sloth.w/2, sloth.y - 5);
+    ctx.strokeText(orangutan.name, orangutan.x + orangutan.w/2, orangutan.y - 5);
+    ctx.fillText(orangutan.name, orangutan.x + orangutan.w/2, orangutan.y - 5);
+}
+
+function updateTimer() {
+    if (gameWon || gamePaused) return;
+    const e = Math.floor((Date.now() - gameStartTime) / 1000);
+    document.getElementById("timer").textContent = `${Math.floor(e / 60)}:${(e % 60).toString().padStart(2, '0')}`;
+}
+
+function showGameOver(won, msg) {
+    gamePaused = true;
+    const d = document.getElementById("gameOver");
+    const t = document.getElementById("gameOverTitle");
+    const s = document.getElementById("gameOverStats");
+    
+    t.textContent = won ? "🎉 LEVEL COMPLETE! 🎉" : "💀 OH NO! 💀";
+    t.style.color = won ? "#FFD700" : "#ff4444";
+    
+    s.innerHTML = `
+        <p style="font-size:20px;margin:10px 0;">${msg}</p>
+        <p style="font-size:16px;">Bananas: ${bananaCount}/${bananas.length}</p>
+        <p style="font-size:16px;">Time: ${document.getElementById("timer").textContent}</p>
+        <p style="font-size:14px;margin-top:15px;color:#FFD700;">Press ENTER or click to restart</p>
+    `;
+    d.style.display = "block";
+}
+
+function loop() {
+    if (!gamePaused) {
+        applyPhysics(sloth);
+        applyPhysics(orangutan);
+        checkWinCondition();
+    }
+    draw();
+    updateTimer();
+    requestAnimationFrame(loop);
+}
+
+function restart() {
+    sloth.x = 50;
+    sloth.y = 500;
+    sloth.vy = 0;
+    sloth.vx = 0;
+    orangutan.x = 800;
+    orangutan.y = 500;
+    orangutan.vy = 0;
+    orangutan.vx = 0;
+    door.open = false;
+    coconut.collected = false;
+    coconutCollected = false;
+    gameWon = false;
+    gamePaused = false;
+    bananaCount = 0;
+    bananas.forEach(b => b.collected = false);
+    gameStartTime = Date.now();
+    document.getElementById("bananas").textContent = "0";
+    document.getElementById("coconuts").textContent = "0";
+    document.getElementById("gameOver").style.display = "none";
+}
+</script>
+</body>
+</html>

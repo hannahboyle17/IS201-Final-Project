@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hannah Boyle Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9f7;
+            color: #2d3436;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #b8d4a8 0%, #a8c89a 100%);
+            color: #2d3436;
+            padding: 60px 50px;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 4px;
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            object-fit: cover;
+            background: rgba(255, 255, 255, 0.3);
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        .header-text h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2d3436;
+        }
+
+        .header-text p {
+            font-size: 1.3em;
+            color: #4a4a4a;
+            margin-bottom: 5px;
+        }
+
+        .header-text .contact-info {
+            font-size: 0.95em;
+            color: #5a5a5a;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .linkedin-text-link {
+            display: inline-block;
+            color: #2d3436;
+            text-decoration: none;
+            font-size: 0.95em;
+            font-weight: 500;
+            border-bottom: 2px solid #2d3436;
+            transition: all 0.3s ease;
+        }
+
+        .linkedin-text-link:hover {
+            color: #4a6b3f;
+            border-bottom-color: #4a6b3f;
+        }
+
+        .content {
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #2d3436;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #b8d4a8;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .summary-text {
+            color: #4a4a4a;
+            font-size: 1.05em;
+        }
+
+        .resume-item {
+            margin-bottom: 25px;
+        }
+
+        .resume-item h3 {
+            color: #2d3436;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .resume-item .meta {
+            color: #7a8a7f;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .resume-item ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .resume-item li {
+            margin-bottom: 8px;
+            color: #4a4a4a;
+        }
+
+        .resume-item p {
+            color: #4a4a4a;
+            margin-top: 8px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .skill-tag {
+            padding: 10px 16px;
+            background: #e8f2e1;
+            border-radius: 4px;
+            text-align: center;
+            color: #4a6b3f;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 968px) {
+            .header {
+                grid-template-columns: 1fr;
+                text-align: center;
+                justify-items: center;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 30px;
+            }
+
+            .header-text h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="profile.jpeg" alt="Hannah Boyle" class="profile-photo">
+            <div class="header-text">
+                <h1>Hannah Boyle</h1>
+                <div class="contact-info">
+                    hboyle17@byu.edu | Provo, Utah
+                </div>
+                <a href="https://www.linkedin.com/in/hannah-boyle-a77002350/" class="linkedin-text-link" target="_blank">Connect with me on LinkedIn</a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="left-column">
+                <div class="section">
+                    <h2 class="section-title">Professional Summary</h2>
+                    <p class="summary-text">Sophomore at BYU with hands-on experience in financial services as well as personal mentoring. Proficient in data analysis tools including Excel, SQL and Tableau. Seeking opportunities to apply technical skills in a meaningful way.</p>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Skills</h2>
+                    <div class="skills-grid">
+                        <div class="skill-tag">Microsoft Word</div>
+                        <div class="skill-tag">Microsoft Excel</div>
+                        <div class="skill-tag">VBA</div>
+                        <div class="skill-tag">HTML & CSS</div>
+                        <div class="skill-tag">SQL</div>
+                        <div class="skill-tag">Tableau</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Education</h2>
+                    <div class="resume-item">
+                        <h3>Bachelor of Arts in Accounting</h3>
+                        <div class="meta">Brigham Young University | Expected 2030</div>
+                        <p><strong>Relevant Coursework:</strong> ACCT 200 Principles of Accounting, ACCT 310 Principles of Accounting 2, IS 201 Introduction to Information Systems, MKGT 201 Marketing Management, FIN 201 Principles of Finance</p>
+                    </div>
+                    <div class="resume-item">
+                        <h3>High School Diploma</h3>
+                        <div class="meta">Pocatello High School | 2024</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="section">
+                    <h2 class="section-title">Experience</h2>
+                    <div class="resume-item">
+                        <h3>Peer Mentor</h3>
+                        <div class="meta">BYU Office of First Year Experience | April 2025 - Present</div>
+                        <ul>
+                            <li>Met one-on-one with first year students to mentor them through their first year of college. Used motivational interviewing to help students recognize solutions to various problems they were facing</li>
+                            <li>Worked directly with faculty to help teach a required first-year course and promote belonging</li>
+                            <li>Led a small group of mentors and met to discuss new, creative ideas to better help students</li>
+                        </ul>
+                    </div>
+                    <div class="resume-item">
+                        <h3>Bank Teller</h3>
+                        <div class="meta">Rails West Credit Union | June - August 2024, July - August 2025</div>
+                        <ul>
+                            <li>Balanced and managed a cash drawer daily through accurate counting as well as inputting into the system</li>
+                            <li>Worked closely with patrons in person and over the phone to find the best financial solution based on the products offered</li>
+                            <li>Kept detailed and organized notes on transactions and work done in a day</li>
+                        </ul>
+                    </div>
+                    <div class="resume-item">
+                        <h3>Team Member</h3>
+                        <div class="meta">Costa Vida | June 2022 - June 2024</div>
+                        <ul>
+                            <li>Maintained high standards of customer service during high-volume, fast-paced operations</li>
+                            <li>Communicated clearly and positively with coworkers and management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
